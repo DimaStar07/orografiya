@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Орфография — диктанты</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:18px}
+.qcard{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.q{font-size:16px;margin-bottom:8px;line-height:1.7}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}
+input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff;width:220px}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
+.note{font-size:14px;color:#5b6b73;background:#f4f2ec;border-radius:10px;padding:12px 14px;margin:14px 0;line-height:1.6}</style></head>
+<body><header><h1>Орфография — диктанты с проверкой</h1><div class="sub">Вставь пропущенную букву. 10 заданий по правилам 9 класса: пре-/при-, НЕ, приставки, корни.</div></header>
+<main>
+<div class="note">Правило: впиши букву так, чтобы слово писалось верно. Проверяй по правилу, а не на слух.</div>
+<div class="score">Верно: <b id="done">0</b> из 10</div>
+<div id="tasks"></div>
+</main>
+<script>
+var T=[
+ {q:'П_бегать к друзьям (прибежать или прибегать?)',a:'при',why:'ПРИ- = приближение: прибежать.'},
+ {q:'П_красный закатом (пре- или при-?)',a:'пре',why:'ПРЕ- = «очень»: прекрасный.'},
+ {q:'Не(раз)дельно с глаголами: не(знаю) твоих причин',a:'раздельно',why:'НЕ с глаголами раздельно: не знаю.'},
+ {q:'Не(друг) — это враг. Как пишется?',a:'слитно',why:'Не с существительным без НЕUpotrebimo: недруг = враг.'},
+ {q:'При_городный дом (при- или пре-?)',a:'при',why:'ПРИ- = близость: пригородный.'},
+ {q:'За_писать в тетрадь (за- или са-?)',a:'за',why:'Приставка за-: записать.'},
+ {q:'Бе_жать домой (бе- или бы-?)',a:'бе',why:'Корень бе-: бежать.'},
+ {q:'Не_доумевать — недоумевать или не доумевать?',a:'слитно',why:'Недоумевать — слово с НЕ, пишется слитно.'},
+ {q:'Пре_градить дорогу (пре- или при-?)',a:'пре',why:'ПРЕ- = «пере-»: преградить.'},
+ {q:'Под_водный мост (под- или по-?)',a:'под',why:'Приставка под-: подводный.'}
+];
+var done=0;
+var te=document.getElementById('tasks');
+T.forEach(function(t,i){
+ var d=document.createElement('div');d.className='qcard';
+ d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="буква/слово"><button>Проверить</button></div><div class="fb"></div>';
+ var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btn=d.querySelector('button');
+ btn.onclick=function(){var v=inp.value.trim().toLowerCase();
+  if(v===t.a.toLowerCase()){fb.innerHTML='<span class="ok">Верно!</span> '+t.why;done++;document.getElementById('done').textContent=done;}
+  else{fb.innerHTML='<span class="bad">Неверно.</span> Правильно: <b>'+t.a+'</b>. '+t.why;}
+  fb.classList.add('show');};
+ te.appendChild(d);
+});
+</script></body></html>
